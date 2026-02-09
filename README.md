@@ -4,34 +4,61 @@ AI 驱动的 OpenClaw 项目脚手架生成器。
 
 ## 🎯 一句话定位
 
-输入自然语言需求，AI 自动生成你的专属 OpenClaw 助手。
+**在 OpenClaw Agent 内运行**，使用 OpenClaw 统一接口 (`llm-task`)，无需额外 API 配置。
 
-## 🚀 快速开始
+## 🏗️ 两种使用方式
 
-### 方式 1：通过 ClawHub 安装（推荐）
+### 方式 1：OpenClaw Agent 内（推荐）
+
+```
+用户需求 → Agent → llm-task → MiniMaxi API
+```
+
+**优点**：
+- ✅ 使用 OpenClaw 统一接口
+- ✅ 无需额外 API Key
+- ✅ 自动复用 OpenClaw 配置
+
+### 方式 2：独立 CLI 工具
 
 ```bash
-# 通过 ClawHub 安装
-clawhub install openclaw-template-generator
-
-# 或使用 npx
 npx openclaw-gen "你的需求"
 ```
 
-### 方式 2：直接使用 npx
+---
 
-```bash
-npx openclaw-gen "每天早上发送天气到 Telegram"
+## ⚙️ OpenClaw 统一接口
+
+### llm-task 插件
+
+OpenClaw 提供了统一的 LLM 调用接口：
+
+```json
+{
+  "plugins": {
+    "entries": {
+      "llm-task": { "enabled": true }
+    }
+  }
+}
 ```
 
-### 方式 3：全局安装
+### 统一调用
 
-```bash
-npm install -g openclaw-template-generator
-openclaw-gen "你的需求"
+```json
+{
+  "tool": "llm-task",
+  "parameters": {
+    "prompt": "用户需求...",
+    "model": "MiniMax-M2.1",
+    "schema": { /* JSON Schema */ }
+  }
+}
 ```
 
-## 预设模板
+---
+
+## 📦 预设模板
 
 | 模板 | 描述 | 标签 |
 |------|------|------|

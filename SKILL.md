@@ -13,6 +13,173 @@ metadata:
 
 AI 驱动的 OpenClaw 项目脚手架生成器。
 
+## 🎯 一句话定位
+
+**在 OpenClaw Agent 内运行**，使用 OpenClaw 统一接口 (`llm-task`)，无需额外 API 配置。
+
+## ✨ 核心特点
+
+- **🤖 OpenClaw 内部运行**：作为 Agent 的工具使用
+- **🔌 统一接口**：使用 OpenClaw 的 `llm-task`，屏蔽底层模型差异
+- **🔒 无需额外配置**：自动使用 OpenClaw 已配置的 MiniMaxi
+- **📦 15 个预设模板**：开箱即用
+
+## 🏗️ 架构说明
+
+```
+用户需求
+    ↓
+OpenClaw Agent (内置)
+    ↓
+llm-task (OpenClaw 统一接口)
+    ↓
+MiniMaxi API (OpenClaw 已配置)
+    ↓
+生成 OpenClaw 项目配置
+```
+
+## 🤖 Agent 使用方式
+
+### 方式 1：直接在 Agent 中调用 llm-task
+
+当用户需要创建项目时，Agent 执行：
+
+```json
+{
+  "tool": "llm-task",
+  "parameters": {
+    "prompt": "用户需求：创建一个天气助手，每天早上 7 点发送天气到 Telegram",
+    "model": "MiniMax-M2.1",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "AGENTS.md": { "type": "string" },
+        "workflows": { 
+          "type": "array",
+          "items": { "type": "object" }
+        },
+        "MEMORY.md": { "type": "string" }
+      }
+    }
+  }
+}
+```
+
+### 方式 2：作为独立 CLI 工具（可选）
+
+如果需要在终端运行：
+
+```bash
+cd ~/.openclaw/workspace/skills/openclaw-gen
+npm run cli -- "每天早上 7 点发送天气到 Telegram"
+```
+
+## ⚙️ 统一接口说明
+
+### 使用 OpenClaw 的 llm-task
+
+`llm-task` 是 OpenClaw 提供的统一 LLM 接口：
+
+```json
+{
+  "plugins": {
+    "entries": {
+      "llm-task": { "enabled": true }
+    }
+  }
+}
+```
+
+**优点**：
+- ✅ 屏蔽模型差异（OpenAI/MiniMaxi/Anthropic）
+- ✅ 复用 OpenClaw 已配置
+- ✅ 无需额外 API Key
+- ✅ 自动 JSON Schema 验证
+
+## 📦 内置模板 (15个)
+
+| 模板 | 描述 |
+|------|------|
+| daily-assistant | 每日任务助手 |
+| weather-bot | 天气摘要机器人 |
+| github-monitor | GitHub 仓库监控 |
+| email-assistant | 邮件助手 |
+| social-media-manager | 社交媒体管理 |
+| research-assistant | 研究助手 |
+| finance-tracker | 财务追踪 |
+| devops-monitor | DevOps 监控 |
+| personal-assistant | 个人助手 |
+| fitness-tracker | 健身追踪 |
+| language-learner | 语言学习 |
+| meeting-assistant | 会议助手 |
+| reading-companion | 阅读伴侣 |
+| travel-planner | 旅行规划 |
+| content-creator | 内容创作 |
+
+## 🚀 快速开始
+
+### 1. 确保 llm-task 已启用
+
+```bash
+# 检查 OpenClaw 配置
+cat ~/.openclaw/openclaw.json
+
+# 确认包含：
+# "plugins": {
+#   "entries": {
+#     "llm-task": { "enabled": true }
+#   }
+# }
+```
+
+### 2. Agent 直接调用
+
+```
+用户："帮我创建一个天气助手"
+
+Agent："好的，我会使用 OpenClaw 的 llm-task 接口生成配置..."
+```
+
+## 📁 生成的文件
+
+```
+模板生成:
+├── AGENTS.md          → Agent 角色定义
+├── skills/README.md   → 所需 Skills 列表
+├── workflows/*.yaml  → 工作流配置
+├── MEMORY.md          → 记忆配置
+└── README.md          → 使用说明
+```
+
+## 🔧 配置文件
+
+### Agent 配置参考 (AGENT.md)
+
+```json
+{
+  "id": "template-generator",
+  "model": {
+    "provider": "minimax-portal",
+    "model": "MiniMax-M2.1"
+  },
+  "systemPrompt": "你是一个 OpenClaw 项目规划专家...",
+  "instructions": "openclaw-gen/SKILL.md",
+  "tools": {
+    "allow": ["llm-task", "shell"]
+  }
+}
+```
+
+## 📚 相关链接
+
+- GitHub: https://github.com/marie6789040106650/openclaw-template-generator
+- ClawHub: https://clawhub.com/skills/openclaw-gen
+- OpenClaw: https://github.com/openclaw/openclaw
+
+## 📄 许可证
+
+MIT
+
 ## 功能
 
 - **自然语言输入**：用中文描述需求，AI 自动生成配置
