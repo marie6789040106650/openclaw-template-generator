@@ -1,6 +1,12 @@
 ---
 name: openclaw-gen
 description: AI-powered template generator for OpenClaw. 输入自然语言需求，自动生成完整的 OpenClaw 项目配置（AGENTS.md、workflows、MEMORY.md 等）。内置 15 个预设模板，涵盖日程管理、GitHub 监控、天气机器人等多种场景。
+user-invocable: true
+metadata:
+  openclaw:
+    emoji: 🛠️
+    requires:
+      bins: ["node"]
 ---
 
 # OpenClaw Template Generator
@@ -14,6 +20,47 @@ AI 驱动的 OpenClaw 项目脚手架生成器。
 - **AI 智能推荐**：自动推荐合适的 Skills 和 Workflows
 - **一键部署**：生成的配置可直接复制到 OpenClaw 使用
 - **完全兼容**：遵循 OpenClaw 官方标准，持续兼容更新
+
+## 🤖 Agent 使用指南
+
+当用户需要创建新项目时，Agent 应该：
+
+1. 确认需求
+2. 调用 openclaw-gen 生成配置
+3. 提示用户如何部署
+
+### Agent 调用命令
+
+```bash
+cd ~/.openclaw/workspace/skills/openclaw-gen
+npm run cli -- "用户需求描述"
+```
+
+### 示例对话
+
+```
+用户："帮我创建一个天气助手"
+Agent："好的，我用 openclaw-gen 生成配置..."
+
+# Agent 执行：
+cd ~/.openclaw/workspace/skills/openclaw-gen
+npm run cli -- "每天早上 7 点发送天气到 Telegram"
+
+# 输出：
+# ✅ 配置已生成到 ./output/
+# 📁 生成的文件:
+#   • AGENTS.md
+#   • workflows/weather.yaml
+#   • MEMORY.md
+#   • README.md
+
+Agent："配置已生成！请运行以下命令部署：
+# 1. 复制到工作区
+cp -r output/* ~/.openclaw/workspace/
+
+# 2. 重启 OpenClaw
+openclaw gateway restart"
+```
 
 ## 使用场景
 
